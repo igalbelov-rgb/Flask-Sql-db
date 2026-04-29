@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Employee - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Edit Employee: {{ employee.name }}</h1>
+
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="{{ employee.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department" value="{{ employee.department }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="hire_date">Hire Date</label>
+            <input type="date" id="hire_date" name="hire_date" value="{{ employee.hire_date }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="salary">Salary</label>
+            <input type="number" id="salary" name="salary" value="{{ employee.salary }}" step="0.01" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label for="office_id">Office (Optional)</label>
+            <select id="office_id" name="office_id">
+                <option value="">-- No Office --</option>
+                {% for office in offices %}
+                    <option value="{{ office.id }}" {% if employee.office_id == office.id %}selected{% endif %}>
+                        {{ office.room_number }} (Floor {{ office.floor }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Employee</button>
+            <a href="{{ url_for('employees.view_employee', employee_id=employee.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

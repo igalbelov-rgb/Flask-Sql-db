@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="error-page" style="text-align: center; padding: 3rem; background: white; border-radius: 12px;">
+    <div style="font-size: 4rem; color: #e74c3c; margin-bottom: 1rem;">{{ error_code }}</div>
+    <h1 style="color: #2c3e50; margin-bottom: 1rem;">Oops! Something went wrong</h1>
+    <p style="color: #7f8c8d; margin-bottom: 2rem; font-size: 1.1rem;">{{ error_message }}</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+</div>
+{% endblock %}

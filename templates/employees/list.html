@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Employees - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="employees-page">
+    <div class="page-header">
+        <h1>Employees</h1>
+        <a href="{{ url_for('employees.add_employee') }}" class="btn btn-primary">+ Add New Employee</a>
+    </div>
+
+    <div class="filter-bar">
+        <a href="{{ url_for('employees.list_employees', sort='name') }}" class="filter-btn {% if current_sort == 'name' %}active{% endif %}">Sort by Name</a>
+        <a href="{{ url_for('employees.list_employees', sort='hire_date') }}" class="filter-btn {% if current_sort == 'hire_date' %}active{% endif %}">Sort by Hire Date</a>
+        <a href="{{ url_for('employees.list_employees', sort='salary') }}" class="filter-btn {% if current_sort == 'salary' %}active{% endif %}">Sort by Salary</a>
+        <a href="{{ url_for('employees.list_employees', sort='department') }}" class="filter-btn {% if current_sort == 'department' %}active{% endif %}">Sort by Department</a>
+    </div>
+
+    {% if employees %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Hire Date</th>
+                    <th>Tenure</th>
+                    <th>Salary</th>
+                    <th>Office</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                    <tr>
+                        <td>{{ employee.name }}</td>
+                        <td>{{ employee.department }}</td>
+                        <td>{{ employee.hire_date }}</td>
+                        <td>{{ employee.tenure_display }}</td>
+                        <td>${{ "%.2f"|format(employee.salary) }}</td>
+                        <td>
+                            {% if employee.room_number %}
+                                {{ employee.room_number }} (Floor {{ employee.floor }})
+                            {% else %}
+                                <span class="unassigned">Unassigned</span>
+                            {% endif %}
+                        </td>
+                        <td class="actions">
+                            <a href="{{ url_for('employees.view_employee', employee_id=employee.id) }}" class="btn-small">View</a>
+                            <a href="{{ url_for('employees.edit_employee', employee_id=employee.id) }}" class="btn-small">Edit</a>
+                            <form method="POST" action="{{ url_for('employees.delete_employee', employee_id=employee.id) }}" style="display:inline;">
+                                <button type="submit" class="btn-small btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-data">No employees found.</p>
+    {% endif %}
+</div>
+{% endblock %}

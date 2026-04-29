@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Bulk Assign Employees - Offices Management{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Bulk Assign Employees to Office {{ office.room_number }}</h1>
+    
+    <div class="office-info">
+        <p><strong>Floor:</strong> {{ office.floor }}</p>
+        <p><strong>Capacity:</strong> {{ office.capacity }}</p>
+        <p><strong>Current Employees:</strong> {{ office.employee_count }}</p>
+        <p><strong>Available Slots:</strong> {{ office.available_slots }}</p>
+    </div>
+
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label>Select Employees to Assign</label>
+            {% if employees %}
+                <div class="employee-list">
+                    {% for employee in employees %}
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="employee_ids" value="{{ employee.id }}">
+                            {{ employee.name }} ({{ employee.department }})
+                        </label>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-data">No unassigned employees available.</p>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary" {% if not employees %}disabled{% endif %}>Assign Selected</button>
+            <a href="{{ url_for('offices.view_office', office_id=office.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

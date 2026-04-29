@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Office - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Edit Office: {{ office.room_number }}</h1>
+
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="floor">Floor</label>
+            <input type="number" id="floor" name="floor" value="{{ office.floor }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="room_number">Room Number</label>
+            <input type="text" id="room_number" name="room_number" value="{{ office.room_number }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="capacity">Capacity</label>
+            <input type="number" id="capacity" name="capacity" value="{{ office.capacity }}" min="1" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Office</button>
+            <a href="{{ url_for('offices.view_office', office_id=office.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

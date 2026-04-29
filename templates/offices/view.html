@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Office Details - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="offices-page">
+    <div class="page-header">
+        <h1>Office Details: {{ office.room_number }}</h1>
+        <div>
+            <a href="{{ url_for('offices.edit_office', office_id=office.id) }}" class="btn btn-primary">Edit</a>
+            <form method="POST" action="{{ url_for('offices.delete_office', office_id=office.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="office-info">
+        <p><strong>Floor:</strong> {{ office.floor }}</p>
+        <p><strong>Room Number:</strong> {{ office.room_number }}</p>
+        <p><strong>Capacity:</strong> {{ office.capacity }}</p>
+        <p><strong>Current Employees:</strong> {{ office.employee_count }}</p>
+        <p><strong>Available Slots:</strong> {{ office.available_slots }}</p>
+        <p><strong>Status:</strong> 
+            <span class="status-badge status-{{ office.status }}">
+                {{ office.status.replace('_', ' ').title() }}
+            </span>
+        </p>
+    </div>
+
+    {% if employees %}
+        <h2>Assigned Employees</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Hire Date</th>
+                    <th>Tenure</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                    <tr>
+                        <td>{{ employee.name }}</td>
+                        <td>{{ employee.department }}</td>
+                        <td>{{ employee.hire_date }}</td>
+                        <td>{{ employee.tenure_display }}</td>
+                        <td>${{ "%.2f"|format(employee.salary) }}</td>
+                        <td>
+                            <a href="{{ url_for('employees.view_employee', employee_id=employee.id) }}" class="btn-small">View</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-data">No employees assigned to this office.</p>
+    {% endif %}
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('offices.bulk_assign', office_id=office.id) }}" class="btn btn-primary">Assign Employees</a>
+        <a href="{{ url_for('offices.list_offices') }}" class="btn btn-secondary">Back to Offices</a>
+    </div>
+</div>
+{% endblock %}

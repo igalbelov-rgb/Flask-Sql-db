@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Details - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="employees-page">
+    <div class="page-header">
+        <h1>Employee Details: {{ employee.name }}</h1>
+        <div>
+            <a href="{{ url_for('employees.edit_employee', employee_id=employee.id) }}" class="btn btn-primary">Edit</a>
+            <form method="POST" action="{{ url_for('employees.delete_employee', employee_id=employee.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="office-info">
+        <p><strong>Name:</strong> {{ employee.name }}</p>
+        <p><strong>Department:</strong> {{ employee.department }}</p>
+        <p><strong>Hire Date:</strong> {{ employee.hire_date }}</p>
+        <p><strong>Tenure:</strong> {{ employee.tenure_display }}</p>
+        <p><strong>Salary:</strong> ${{ "%.2f"|format(employee.salary) }}</p>
+        <p><strong>Office:</strong> 
+            {% if employee.room_number %}
+                <a href="{{ url_for('offices.view_office', office_id=employee.office_id) }}">{{ employee.room_number }} (Floor {{ employee.floor }})</a>
+            {% else %}
+                <span class="unassigned">Unassigned</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('employees.list_employees') }}" class="btn btn-secondary">Back to Employees</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Employees & Offices{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome to Employees & Offices Management</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Offices</h3>
+            <p class="stat-number">{{ stats.total_offices }}</p>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Total Employees</h3>
+            <p class="stat-number">{{ stats.total_employees }}</p>
+        </div>
+        
+        <div class="stat-card alert-warning">
+            <h3>Empty Offices</h3>
+            <p class="stat-number">{{ stats.empty_offices }}</p>
+        </div>
+        
+        <div class="stat-card alert-danger">
+            <h3>Over-Capacity Offices</h3>
+            <p class="stat-number">{{ stats.over_capacity_offices }}</p>
+        </div>
+    </div>
+
+    <div class="quick-links">
+        <div class="link-section">
+            <h2>Offices Management</h2>
+            <ul>
+                <li><a href="{{ url_for('offices.list_offices') }}">View All Offices</a></li>
+                <li><a href="{{ url_for('offices.add_office') }}">Add New Office</a></li>
+                <li><a href="{{ url_for('offices.list_offices', filter='empty') }}">Find Empty Offices</a></li>
+                <li><a href="{{ url_for('offices.list_offices', filter='over_capacity') }}">View Over-Capacity Offices</a></li>
+            </ul>
+        </div>
+
+        <div class="link-section">
+            <h2>Employees Management</h2>
+            <ul>
+                <li><a href="{{ url_for('employees.list_employees') }}">View All Employees</a></li>
+                <li><a href="{{ url_for('employees.add_employee') }}">Add New Employee</a></li>
+                <li><a href="{{ url_for('employees.list_employees', sort='hire_date') }}">View by Hire Date</a></li>
+                <li><a href="{{ url_for('employees.list_employees', sort='salary') }}">View by Salary</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

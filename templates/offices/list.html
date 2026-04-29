@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Offices - Employees & Offices Dashboard{% endblock %}
+
+{% block content %}
+<div class="offices-page">
+    <div class="page-header">
+        <h1>Offices</h1>
+        <a href="{{ url_for('offices.add_office') }}" class="btn btn-primary">+ Add New Office</a>
+    </div>
+
+    <div class="filter-bar">
+        <a href="{{ url_for('offices.list_offices') }}" class="filter-btn {% if not current_filter %}active{% endif %}">All</a>
+        <a href="{{ url_for('offices.list_offices', filter='empty') }}" class="filter-btn {% if current_filter == 'empty' %}active{% endif %}">Empty</a>
+        <a href="{{ url_for('offices.list_offices', filter='available') }}" class="filter-btn {% if current_filter == 'available' %}active{% endif %}">Available</a>
+        <a href="{{ url_for('offices.list_offices', filter='over_capacity') }}" class="filter-btn alert-danger {% if current_filter == 'over_capacity' %}active{% endif %}">Over-Capacity</a>
+    </div>
+
+    {% if offices %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Floor</th>
+                    <th>Room Number</th>
+                    <th>Capacity</th>
+                    <th>Employees</th>
+                    <th>Available Slots</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for office in offices %}
+                    <tr class="{% if office.status == 'over_capacity' %}alert-danger{% endif %}">
+                        <td>{{ office.floor }}</td>
+                        <td>{{ office.room_number }}</td>
+                        <td>{{ office.capacity }}</td>
+                        <td>{{ office.employee_count }}</td>
+                        <td>{{ office.available_slots }}</td>
+                        <td>
+                            <span class="status-badge status-{{ office.status }}">
+                                {{ office.status.replace('_', ' ').title() }}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <a href="{{ url_for('offices.view_office', office_id=office.id) }}" class="btn-small">View</a>
+                            <a href="{{ url_for('offices.edit_office', office_id=office.id) }}" class="btn-small">Edit</a>
+                            <a href="{{ url_for('offices.bulk_assign', office_id=office.id) }}" class="btn-small">Assign</a>
+                            <form method="POST" action="{{ url_for('offices.delete_office', office_id=office.id) }}" style="display:inline;">
+                                <button type="submit" class="btn-small btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-data">No offices found.</p>
+    {% endif %}
+</div>
+{% endblock %}
